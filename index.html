@@ -299,12 +299,15 @@ h1,h2,h3,p{margin:0}
 .hero-video-wrapper{position:absolute;inset:0;z-index:0;pointer-events:none}
 .hero-video-bg{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center 55%;
-  filter:blur(14px);transform:scale(1.1);
+  object-fit:cover;object-position:center 58%;
+  filter:blur(5px) saturate(1.12);transform:scale(1.05);
 }
+/* Velo: deja translucir la escena (bolsa lila, pino, nieve) y mantiene el texto legible */
 .hero-video-overlay{
   position:absolute;inset:0;z-index:1;
-  background:linear-gradient(180deg,rgba(248,243,238,.72) 0%,rgba(248,243,238,.85) 100%);
+  background:
+    linear-gradient(90deg,rgba(248,243,238,.78) 0%,rgba(248,243,238,.48) 45%,rgba(248,243,238,.3) 100%),
+    linear-gradient(180deg,rgba(248,243,238,.25) 0%,rgba(248,243,238,.45) 100%);
 }
 
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr}
@@ -751,8 +754,8 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   .hero-video-bg{visibility:hidden}
   .hero-video-wrapper::before{
     content:"";position:absolute;inset:0;
-    background:url("assets/hero-poster.webp") center 55%/cover no-repeat;
-    filter:blur(14px);transform:scale(1.1);
+    background:url("assets/hero-poster.webp") center 58%/cover no-repeat;
+    filter:blur(5px) saturate(1.12);transform:scale(1.05);
   }
 }
 </style>
@@ -858,8 +861,8 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         preload="metadata"
         poster="./assets/hero-poster.webp"
       >
-        <source src="./assets/hero-bg.webm" type="video/webm" />
         <source src="./assets/hero-bg.mp4" type="video/mp4" />
+        <source src="./assets/hero-bg.webm" type="video/webm" />
       </video>
       <div class="hero-video-overlay"></div>
     </div>
