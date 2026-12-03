@@ -298,12 +298,15 @@ h1,h2,h3,p{margin:0}
 .hero-video-bg{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center 72%;
-  filter:blur(14px);transform:scale(1.1);
+  filter:blur(3px) saturate(1.2);transform:scale(1.04);
 }
-/* Velo crema translúcido: legibilidad total para texto y botones CTA. */
+/* Velo: muy leve para que la escena (bolsa rosa, luces) se vea con claridad.
+   La legibilidad la aporta el halo crema del texto (.hero-content), no el velo. */
 .hero-video-overlay{
   position:absolute;inset:0;z-index:1;
-  background:rgba(250,247,245,.78);
+  background:
+    linear-gradient(90deg,rgba(248,243,238,.62) 0%,rgba(248,243,238,.34) 45%,rgba(248,243,238,.1) 78%,rgba(248,243,238,0) 100%),
+    linear-gradient(180deg,rgba(248,243,238,.16) 0%,rgba(248,243,238,.34) 100%);
 }
 /* Halo crema bajo la columna de texto: las letras predominan sobre el video.
    Va en un ::before que sobresale del bloque para que el degradado se desvanezca
@@ -341,9 +344,9 @@ h1,h2,h3,p{margin:0}
    la bolsa lila —que está en la parte baja del vídeo— lo subimos con translateY.
    Se aligera también el velo y el halo: la legibilidad la da el text-shadow. */
 @media (max-width:899px){
-  .hero-video-bg{transform:translateY(-42%) scale(1.1)}
+  .hero-video-bg{transform:translateY(-42%) scale(1.04)}
   .hero-video-overlay{
-    background:rgba(250,247,245,.72);
+    background:linear-gradient(180deg,rgba(248,243,238,.14) 0%,rgba(248,243,238,.3) 100%);
   }
   .hero-content::before{
     background:radial-gradient(ellipse 62% 58% at 34% 52%,
@@ -782,11 +785,11 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   .hero-video-wrapper::before{
     content:"";position:absolute;inset:0;
     background:url("assets/hero-poster.webp") center 72%/cover no-repeat;
-    filter:blur(14px);transform:scale(1.1);
+    filter:blur(3px) saturate(1.2);transform:scale(1.04);
   }
   /* Móvil: subir el póster igual que el vídeo para que se vea la bolsa */
   @media (max-width:899px){
-    .hero-video-wrapper::before{transform:translateY(-42%) scale(1.1)}
+    .hero-video-wrapper::before{transform:translateY(-42%) scale(1.04)}
   }
 }
 </style>
@@ -950,10 +953,12 @@ html.js .reveal.is-visible{opacity:1;transform:none}
     <div class="container story-grid">
       <div class="story-images reveal">
         <figure class="story-figure">
+          <!-- CAMBIO PROGRAMADO 24 DIC: reemplazar story-1.webp por christmas-santa.webp
+               (alt: "Papá Noel colgando bolsas rosas SAGA JEWELRY en un árbol iluminado", 1024x1536) -->
           <img
-            src="assets/christmas-santa.webp"
-            alt="Papá Noel colgando bolsas rosas SAGA JEWELRY en un árbol iluminado"
-            width="1024" height="1536" loading="lazy" decoding="async"
+            src="assets/story-1.webp"
+            alt="Mujer en vestido rojo en un jardín, con joyería SAGA"
+            width="1440" height="1723" loading="lazy" decoding="async"
           />
         </figure>
         <figure class="story-figure">
@@ -969,19 +974,9 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         <span class="eyebrow">La esencia SAGA</span>
         <h2 class="section-title">Lo especial está en los detalles.</h2>
         <p class="section-copy">
-          Nacemos con la ilusión de crear piezas que conecten con tu esencia,
-          resaltando tu estilo y acompañándote en cada etapa de tu vida.
-        </p>
-        <p class="section-copy">
-          Cada pieza es elaborada cuidadosamente, prestando especial atención
-          a los materiales, los acabados y cada detalle que la hace especial.
-          Buscamos combinar belleza, comodidad y calidad para que disfrutes de
-          joyas que puedas hacer verdaderamente tuyas.
-        </p>
-        <p class="section-copy">
-          En SAGA creemos que las joyas son mucho más que accesorios: son
-          pequeños detalles que expresan quiénes somos, acompañan nuestros
-          momentos y cuentan historias.
+          Creamos piezas que conectan con tu esencia y acompañan cada etapa
+          de tu vida. Cada una es elaborada cuidadosamente, con atención a los
+          materiales, los acabados y cada detalle que la hace especial.
         </p>
       </div>
     </div>
@@ -1056,9 +1051,8 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         <span class="eyebrow">Tu estilo, tu forma</span>
         <h2 class="section-title">Diseñadas para combinar. Creadas para permanecer.</h2>
         <p class="section-copy">
-          Lleva una sola pieza o combina varias para crear una composición que
-          hable de ti. En SAGA creemos que la joyería no tiene reglas, solo
-          infinitas posibilidades de expresar tu estilo.
+          Combina varias piezas o lleva una sola: la joyería no tiene reglas,
+          solo infinitas posibilidades.
         </p>
         <a class="btn btn--fuchsia" href="#inspiracion">
           Ver inspiración
@@ -1082,7 +1076,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
       <span class="eyebrow reveal">Síguenos en Instagram</span>
       <h2 class="section-title reveal">SAGA en la vida real</h2>
       <p class="section-copy reveal">
-        Descubre cómo nuestra comunidad combina sus piezas favoritas.
+        Así combina nuestra comunidad sus piezas.
       </p>
 
       <!-- Badges editoriales: edita el texto de cada <span class="ig-badge"> cuando carguen las fotos definitivas -->
@@ -1174,9 +1168,8 @@ html.js .reveal.is-visible{opacity:1;transform:none}
     <span class="modal-eyebrow">Estamos creando algo para ti</span>
     <h2 id="catalogModalTitle">¡En construcción!</h2>
     <p>
-      Estamos preparando un catálogo tan especial como las piezas que lo
-      inspiran. <strong>Próximamente</strong> podrás explorarlo completo…
-      y algo <strong>sorprendente</strong> te espera.
+      Estamos preparando un catálogo tan especial como nuestras piezas.
+      <strong>Próximamente</strong> podrás explorarlo completo.
     </p>
     <button class="btn btn--fuchsia btn--block" id="catalogModalOk" type="button">
       ¡Los espero!
