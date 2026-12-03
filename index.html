@@ -7,7 +7,7 @@
 <meta name="description" content="Descubre SAGA: joyería contemporánea hecha con amor. Envíos a todo el país y shipping worldwide. Tiendas en C.C. Servimas Monterrey y Sector Centro, Maturín." />
 <meta name="theme-color" content="#f8f3ee" />
 <meta property="og:title" content="SAGA Jewelry | Joyería contemporánea" />
-<meta property="og:description" content="Piezas que capturan la luz, celebran tu estilo y acompañan cada capítulo de tu historia." />
+<meta property="og:description" content="Piezas que capturan la luz, celebran tu esencia y acompañan cada capítulo de tu historia." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_VE" />
 <link rel="icon" href="assets/logo.jpg" type="image/jpeg" />
@@ -189,8 +189,6 @@ h1,h2,h3,p{margin:0}
   font-family:var(--serif);font-size:1.625rem;letter-spacing:.14em;line-height:1;
   color:var(--text-ink);white-space:nowrap;padding:6px 0;
 }
-.logo span{color:var(--accent-fuchsia)}
-
 .nav-actions{display:flex;align-items:center;gap:var(--space-3)}
 
 /* Botón pin de ubicación (abre el mapa de las tiendas) */
@@ -215,7 +213,7 @@ h1,h2,h3,p{margin:0}
 /* Icono WhatsApp outline: mismo trazo (1.7), tamaño (21px) y color que el pin */
 .nav-wa svg{
   width:21px;height:21px;
-  fill:none;stroke:currentColor;stroke-width:1.7;
+  fill:none;stroke:currentColor;stroke-width:1.4;
   stroke-linecap:round;stroke-linejoin:round;
 }
 .nav-wa-panel{
@@ -247,7 +245,7 @@ h1,h2,h3,p{margin:0}
   transition:background var(--t-fast);
 }
 .menu-toggle:hover{background:var(--bg-cream)}
-.menu-toggle svg{width:22px;height:22px}
+.menu-toggle svg{width:21px;height:21px}
 
 .nav-links{display:none}
 .nav-links a,.nav-links button{
@@ -300,15 +298,12 @@ h1,h2,h3,p{margin:0}
 .hero-video-bg{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center 72%;
-  filter:blur(3px) saturate(1.2);transform:scale(1.04);
+  filter:blur(14px);transform:scale(1.1);
 }
-/* Velo: muy leve para que la escena (bolsa lila, pino, nieve) se vea con claridad.
-   La legibilidad la aporta el halo crema del texto (.hero-content), no el velo. */
+/* Velo crema translúcido: legibilidad total para texto y botones CTA. */
 .hero-video-overlay{
   position:absolute;inset:0;z-index:1;
-  background:
-    linear-gradient(90deg,rgba(248,243,238,.62) 0%,rgba(248,243,238,.34) 45%,rgba(248,243,238,.1) 78%,rgba(248,243,238,0) 100%),
-    linear-gradient(180deg,rgba(248,243,238,.16) 0%,rgba(248,243,238,.34) 100%);
+  background:rgba(250,247,245,.78);
 }
 /* Halo crema bajo la columna de texto: las letras predominan sobre el video.
    Va en un ::before que sobresale del bloque para que el degradado se desvanezca
@@ -346,9 +341,9 @@ h1,h2,h3,p{margin:0}
    la bolsa lila —que está en la parte baja del vídeo— lo subimos con translateY.
    Se aligera también el velo y el halo: la legibilidad la da el text-shadow. */
 @media (max-width:899px){
-  .hero-video-bg{transform:translateY(-42%) scale(1.04)}
+  .hero-video-bg{transform:translateY(-42%) scale(1.1)}
   .hero-video-overlay{
-    background:linear-gradient(180deg,rgba(248,243,238,.14) 0%,rgba(248,243,238,.3) 100%);
+    background:rgba(250,247,245,.72);
   }
   .hero-content::before{
     background:radial-gradient(ellipse 62% 58% at 34% 52%,
@@ -703,9 +698,6 @@ html.js .instagram-grid .ig-item:nth-child(6){transition-delay:.3s}
 }
 .story-figure:hover img,.editorial-figure:hover img{transform:scale(1.05)}
 
-/* Punto del logo respirando */
-.logo span{display:inline-block;animation:dot-breathe 3.4s ease-in-out infinite}
-
 /* ============================================================
    MODAL — Catálogo en construcción
    ============================================================ */
@@ -769,7 +761,7 @@ html.js .instagram-grid .ig-item:nth-child(6){transition-delay:.3s}
 }
 .map-pin svg{
   width:22px;height:22px;
-  fill:none;stroke:currentColor;stroke-width:1.7;
+  fill:none;stroke:currentColor;stroke-width:1.4;
   stroke-linecap:round;stroke-linejoin:round;
 }
 .map-embed .map-link{margin-top:0}
@@ -790,11 +782,11 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   .hero-video-wrapper::before{
     content:"";position:absolute;inset:0;
     background:url("assets/hero-poster.webp") center 72%/cover no-repeat;
-    filter:blur(3px) saturate(1.2);transform:scale(1.04);
+    filter:blur(14px);transform:scale(1.1);
   }
   /* Móvil: subir el póster igual que el vídeo para que se vea la bolsa */
   @media (max-width:899px){
-    .hero-video-wrapper::before{transform:translateY(-42%) scale(1.04)}
+    .hero-video-wrapper::before{transform:translateY(-42%) scale(1.1)}
   }
 }
 </style>
@@ -809,7 +801,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 <!-- ================= NAVEGACIÓN ================= -->
 <header class="navbar">
   <div class="container nav-inner">
-    <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">SAGA<span>.</span></a>
+    <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">SAGA</a>
 
     <nav aria-label="Navegación principal">
       <ul class="nav-links" id="navLinks">
@@ -864,7 +856,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         aria-haspopup="dialog"
         aria-controls="mapsModal"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 21.2s-6.8-5.5-6.8-10.9a6.8 6.8 0 1 1 13.6 0c0 5.4-6.8 10.9-6.8 10.9z"/>
           <circle cx="12" cy="10.2" r="2.5"/>
         </svg>
@@ -878,7 +870,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         aria-expanded="false"
         aria-controls="navLinks"
       >
-        <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
       </button>
@@ -925,9 +917,9 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 
       <div class="hero-media">
         <img
-          src="assets/saga-navidad.webp"
-          alt="Papá Noel colocando bolsas rosadas de regalo SAGA en un árbol navideño"
-          width="720" height="1080"
+          src="assets/christmas-hand-bag.webp"
+          alt="Mano con brazalete dorado sosteniendo la bolsa rosa SAGA entre luces navideñas"
+          width="1024" height="1536"
           fetchpriority="high" decoding="async"
         />
         <span class="hero-tagline">Tu historia merece brillar · SAGA</span>
@@ -959,16 +951,16 @@ html.js .reveal.is-visible{opacity:1;transform:none}
       <div class="story-images reveal">
         <figure class="story-figure">
           <img
-            src="assets/story-1.webp"
-            alt="Mujer en vestido rojo en un jardín, con joyería SAGA"
-            width="1440" height="1723" loading="lazy" decoding="async"
+            src="assets/christmas-santa.webp"
+            alt="Papá Noel colgando bolsas rosas SAGA JEWELRY en un árbol iluminado"
+            width="1024" height="1536" loading="lazy" decoding="async"
           />
         </figure>
         <figure class="story-figure">
           <img
-            src="assets/story-2.webp"
-            alt="Detalle de aretes dorados con cruz y studs en la oreja"
-            width="1440" height="1795" loading="lazy" decoding="async"
+            src="assets/story-pearl-model.webp"
+            alt="Modelo de perfil con arracadas de perlas y luces cálidas de fondo"
+            width="720" height="1080" loading="lazy" decoding="async"
           />
         </figure>
       </div>
@@ -978,12 +970,10 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         <h2 class="section-title">Lo especial está en los detalles.</h2>
         <p class="section-copy">
           Nacemos con la ilusión de crear piezas que conecten con tu esencia,
-          resaltando tu estilo y acompañándote en cada etapa de tu vida. Diseños
-          versátiles, delicados y llenos de personalidad, pensados para mujeres
-          que encuentran en los pequeños detalles una forma única de expresarse.
+          resaltando tu estilo y acompañándote en cada etapa de tu vida.
         </p>
         <p class="section-copy">
-          Cada pieza es seleccionada cuidadosamente, prestando especial atención
+          Cada pieza es elaborada cuidadosamente, prestando especial atención
           a los materiales, los acabados y cada detalle que la hace especial.
           Buscamos combinar belleza, comodidad y calidad para que disfrutes de
           joyas que puedas hacer verdaderamente tuyas.
@@ -1012,22 +1002,22 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         <article class="product-card reveal">
           <div class="product-media">
             <span class="product-tag">Favorito</span>
-            <img src="assets/product-1.webp" alt="Aretes pavé dorados sobre un libro blanco" width="3377" height="4095" loading="lazy" decoding="async" />
+            <img src="assets/product-crystal-bracelets.webp" alt="Primer plano de pulseras de cuentas facetadas cristal y oro sobre blusa blanca" width="1200" height="1800" loading="lazy" decoding="async" />
           </div>
           <div class="product-info">
-            <h3>Aretes Pavé</h3>
-            <p>Brillo dorado para acompañar cada día.</p>
+            <h3>Pulseras Cristal y Oro</h3>
+            <p>Cristal y oro que capturan la luz.</p>
             <span class="product-price">Consultar precio</span>
           </div>
         </article>
 
         <article class="product-card reveal">
           <div class="product-media">
-            <img src="assets/product-2.webp" alt="Selección de aretes sobre terciopelo rosa" width="1440" height="1791" loading="lazy" decoding="async" />
+            <img src="assets/product-baguette-earrings.webp" alt="Arracadas con circonias baguette de colores sobre barra rosa pastel" width="720" height="1080" loading="lazy" decoding="async" />
           </div>
           <div class="product-info">
-            <h3>Aretes Esencia</h3>
-            <p>Diseños ligeros, hechos para combinar.</p>
+            <h3>Arracadas Baguette</h3>
+            <p>Acentos de color en esmeralda, fucsia y blanco.</p>
             <span class="product-price">Consultar precio</span>
           </div>
         </article>
@@ -1035,22 +1025,23 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         <article class="product-card reveal">
           <div class="product-media">
             <span class="product-tag">Nuevo</span>
-            <img src="assets/product-3.webp" alt="Dos collares de corazón en plata sobre una caja de madera" width="1440" height="1672" loading="lazy" decoding="async" />
+            <img src="assets/product-pave-heart.webp" alt="Set de corazón pavé dorado sobre base hexagonal rosa pastel" width="1200" height="1800" loading="lazy" decoding="async" />
           </div>
           <div class="product-info">
-            <h3>Collar Corazón</h3>
-            <p>Piezas delicadas que cuentan historias.</p>
+            <h3>Set Corazón Pavé</h3>
+            <p>Circonias doradas para acompañar cada momento.</p>
             <span class="product-price">Consultar precio</span>
           </div>
         </article>
 
         <article class="product-card reveal">
           <div class="product-media">
-            <img src="assets/product-4.webp" alt="Cadenas de collares en oro y plata extendidas" width="3377" height="4095" loading="lazy" decoding="async" />
+            <span class="product-tag">Temporada</span>
+            <img src="assets/product-bicolor-heart.webp" alt="Set de corazón bicolor rosa y fucsia sobre madera y acrílico pastel" width="720" height="1080" loading="lazy" decoding="async" />
           </div>
           <div class="product-info">
-            <h3>Collar Eslabón</h3>
-            <p>Cadenas en oro y plata para llevar en capas.</p>
+            <h3>Set Corazón Bicolor</h3>
+            <p>Collar y topitos en rosa y fucsia.</p>
             <span class="product-price">Consultar precio</span>
           </div>
         </article>
@@ -1077,9 +1068,9 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 
       <figure class="editorial-figure reveal">
         <img
-          src="assets/editorial-1.webp"
-          alt="Mujer con chaqueta de mezclilla usando varios collares, aretes y pulseras SAGA"
-          width="1440" height="1743" loading="lazy" decoding="async"
+          src="assets/editorial-layered-necklaces.webp"
+          alt="Set de tres collares de eslabones dorados sobre exhibidor blanco minimalista"
+          width="720" height="1080" loading="lazy" decoding="async"
         />
       </figure>
     </div>
@@ -1101,7 +1092,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
           <span class="ig-badge" aria-hidden="true">Esencia</span>
         </a>
         <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 2 (Detalles) de Instagram @saga.ve (se abre en una pestaña nueva)">
-          <img src="assets/feed-2.webp" alt="Cuatro amigas junto a una ventana luciendo joyas SAGA" width="1440" height="977" loading="lazy" decoding="async" />
+          <img src="assets/feed-saga-earring.webp" alt="Detalle de oreja con arracadas de esferas plateadas y dije grabado SAGA" width="1200" height="1800" loading="lazy" decoding="async" />
           <span class="ig-badge" aria-hidden="true">Detalles</span>
         </a>
         <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 3 (Comunidad) de Instagram @saga.ve (se abre en una pestaña nueva)">
@@ -1126,7 +1117,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
         @saga.ve
       </a>
       <a class="ig-men" href="https://www.instagram.com/sagaformen/" target="_blank" rel="noopener">
-        Colección masculina → @sagaformen
+        Colección masculina <span class="arrow arrow--right" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span> @sagaformen
       </a>
     </div>
   </section>
@@ -1146,10 +1137,10 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">SAGA<span>.</span></a>
+        <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">SAGA</a>
         <p>Joyería contemporánea · Joyas hechas con amor</p>
         <a class="ig-inline" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener">@saga.ve</a>
-        <a class="footer-men" href="https://www.instagram.com/sagaformen/" target="_blank" rel="noopener">Colección masculina → @sagaformen</a>
+        <a class="footer-men" href="https://www.instagram.com/sagaformen/" target="_blank" rel="noopener">Colección masculina <span class="arrow arrow--right" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span> @sagaformen</a>
       </div>
 
       <div class="footer-column">
