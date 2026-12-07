@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
 
 <script>document.documentElement.classList.replace('no-js','js');</script>
 
@@ -53,8 +53,8 @@
   --focus-dark:#d6b66b;
 
   /* Tipografía */
-  --serif:"Playfair Display",Georgia,serif;
-  --sans:"DM Sans",Arial,Helvetica,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Montserrat",Arial,Helvetica,sans-serif;
 
   /* Layout */
   --container:1200px;
@@ -83,8 +83,8 @@ body{
   margin:0;
   background:var(--bg-cream);
   color:var(--text-ink);
-  font-family:var(--sans);
-  font-size:clamp(1rem,.95rem + .2vw,1.0625rem);
+  font-family:var(--serif);
+  font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);
   line-height:1.65;
   overflow-x:hidden;
 }
@@ -103,22 +103,29 @@ h1,h2,h3,p{margin:0}
   position:absolute;left:16px;top:-100px;z-index:200;
   background:var(--bg-ink);color:var(--text-on-dark);
   padding:12px 20px;border-radius:0 0 4px 4px;
-  font-size:.8125rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  font-size:.8125rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
   transition:top var(--t-fast);
 }
 .skip-link:focus{top:0}
 
-/* ---------- Tipografía utilitaria ---------- */
+/* ---------- Tipografía utilitaria ----------
+   Montserrat (Medium 500) para eyebrows, botones y menú (mayúsculas, .16em);
+   Cormorant Garamond para títulos y textos de lectura. */
+.eyebrow,.modal-eyebrow,.btn,.nav-links a,.nav-links button,.nav-cta,
+.topbar,.skip-link,.hero-tagline,.product-tag,.ig-badge,.ig-handle,
+.map-link,.product-price,.footer-column h3,.footer-column a,
+.footer-column button,.footer-column span,.social-links a,
+.wa-row strong,.wa-row a{font-family:var(--sans)}
 .eyebrow{
   display:block;
   color:var(--accent-fuchsia);
-  font-size:.75rem;font-weight:600;line-height:1.4;
-  letter-spacing:.2em;text-transform:uppercase;
+  font-size:.75rem;font-weight:500;line-height:1.4;
+  letter-spacing:.16em;text-transform:uppercase;
 }
 .section-title{
   font-family:var(--serif);
-  font-size:clamp(2rem,4.6vw,3.5rem);
-  font-weight:400;line-height:1.08;letter-spacing:-.02em;
+  font-size:clamp(1.75rem,4vw,3rem);
+  font-weight:400;line-height:1.1;letter-spacing:-.01em;
   overflow-wrap:break-word;
 }
 .section-copy{color:var(--text-muted);max-width:560px}
@@ -132,7 +139,7 @@ h1,h2,h3,p{margin:0}
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-height:50px;padding:0 28px;
   border-radius:999px;border:1px solid transparent;
-  font-size:.8125rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  font-size:.8125rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
   line-height:1;text-align:center;
   transition:background var(--t-base),color var(--t-base),transform var(--t-base),box-shadow var(--t-base),border-color var(--t-base);
 }
@@ -234,7 +241,7 @@ h1,h2,h3,p{margin:0}
 
 .nav-cta{
   display:none;
-  font-size:.8125rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  font-size:.8125rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
   padding:10px 0;position:relative;white-space:nowrap;
 }
 .nav-cta::after{
@@ -255,9 +262,9 @@ h1,h2,h3,p{margin:0}
 .nav-links{display:none}
 .nav-links a,.nav-links button{
   display:flex;align-items:center;min-height:48px;
-  font-size:.8125rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  font-size:.8125rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
   position:relative;background:none;border:0;color:inherit;cursor:pointer;
-  font-family:inherit;
+  font-family:var(--sans);padding:0;text-align:left;
 }
 .nav-links a::after,.nav-links button::after{
   content:"";position:absolute;left:0;bottom:12px;height:1px;width:100%;
@@ -378,7 +385,7 @@ h1,h2,h3,p{margin:0}
   position:absolute;right:24px;bottom:24px;z-index:3;
   background:rgba(40,36,36,.82);color:#fff;
   text-shadow:0 1px 6px rgba(0,0,0,.55);
-  font-size:.6875rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  font-size:.6875rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
   padding:9px 14px;border-radius:2px;
 }
 
@@ -443,8 +450,13 @@ h1,h2,h3,p{margin:0}
   .story-images{gap:18px}
   .story-figure:nth-child(2){margin-top:64px}
 }
+.story-figure--wide{grid-column:1/-1;aspect-ratio:3/2}
+@media (min-width:900px){
+  .story-images .story-figure--wide{margin-top:0}
+}
 @media (max-width:479px){
-  .story-figure:nth-child(2){margin-top:24px}
+  .story-images{grid-template-columns:1fr}
+  .story-figure:nth-child(2){margin-top:0}
 }
 
 /* ============================================================
@@ -474,7 +486,7 @@ h1,h2,h3,p{margin:0}
 .product-tag{
   position:absolute;top:12px;left:12px;z-index:2;
   background:var(--accent-fuchsia);color:#fff;
-  font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  font-size:.6875rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
   padding:6px 10px;border-radius:999px;line-height:1;
 }
 .product-info{padding:14px 12px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -486,7 +498,7 @@ h1,h2,h3,p{margin:0}
 }
 .product-price{
   margin-top:auto;padding-top:8px;
-  color:var(--accent-fuchsia-deep);font-size:.9375rem;font-weight:600;letter-spacing:.02em;
+  color:var(--accent-fuchsia-deep);font-size:.9375rem;font-weight:500;letter-spacing:.02em;
 }
 @media (min-width:480px){
   .product-grid{gap:24px}
@@ -534,7 +546,7 @@ h1,h2,h3,p{margin:0}
 /* Badge editorial: texto editable en cada tarjeta (ver HTML) */
 .ig-badge{
   position:absolute;right:10px;bottom:10px;z-index:2;
-  color:#fff;font-size:.625rem;font-weight:600;
+  color:#fff;font-size:.625rem;font-weight:500;
   letter-spacing:.14em;text-transform:uppercase;line-height:1;
   padding:6px 10px;border:1px solid rgba(255,255,255,.65);border-radius:999px;
   background:rgba(142,23,79,.55);
@@ -544,7 +556,7 @@ h1,h2,h3,p{margin:0}
 .ig-item:hover img{transform:scale(1.05)}
 .ig-handle{
   display:inline-block;margin-top:var(--space-8);
-  color:var(--accent-fuchsia-deep);font-size:.875rem;font-weight:600;
+  color:var(--accent-fuchsia-deep);font-size:.875rem;font-weight:500;
   letter-spacing:.1em;text-transform:uppercase;min-height:44px;line-height:44px;
 }
 .ig-handle:hover{text-decoration:underline}
@@ -565,7 +577,7 @@ h1,h2,h3,p{margin:0}
    ============================================================ */
 .map-link{
   display:inline-flex;align-items:center;gap:8px;min-height:44px;
-  color:var(--accent-fuchsia-deep);font-size:.875rem;font-weight:600;
+  color:var(--accent-fuchsia-deep);font-size:.875rem;font-weight:500;
 }
 .map-link:hover{text-decoration:underline}
 
@@ -593,7 +605,7 @@ h1,h2,h3,p{margin:0}
 .footer-brand p{color:var(--text-muted);font-size:.9375rem;max-width:300px}
 .footer-brand .ig-inline{
   display:inline-block;margin-top:var(--space-2);min-height:38px;line-height:38px;
-  color:var(--accent-fuchsia-deep);font-weight:600;font-size:.9375rem;
+  color:var(--accent-fuchsia-deep);font-weight:500;font-size:.9375rem;
 }
 .footer-brand .ig-inline:hover{text-decoration:underline}
 .footer-men{
@@ -601,14 +613,14 @@ h1,h2,h3,p{margin:0}
 }
 .footer-men:hover{text-decoration:underline}
 .footer-column h3{
-  font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
   color:var(--text-ink);margin:0 0 var(--space-3);
 }
 .footer-column li + li{margin-top:0}
 .footer-column a,.footer-column button,.footer-column span{
   display:flex;align-items:center;min-height:38px;
   color:var(--text-muted);font-size:.9375rem;
-  background:none;border:0;font-family:inherit;text-align:left;padding:0;cursor:pointer;
+  background:none;border:0;font-family:var(--sans);text-align:left;padding:0;cursor:pointer;
   transition:color var(--t-fast);
 }
 .footer-column a:hover,.footer-column button:hover{color:var(--accent-fuchsia-deep)}
@@ -622,7 +634,7 @@ h1,h2,h3,p{margin:0}
 .social-links{display:flex;flex-wrap:wrap;gap:var(--space-2)}
 .social-links a{
   display:inline-flex;align-items:center;min-height:38px;padding:0 8px;
-  text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;font-size:.75rem;font-weight:500;
   color:var(--text-muted);transition:color var(--t-fast);
 }
 .social-links a:hover{color:var(--accent-fuchsia-deep)}
@@ -642,7 +654,7 @@ h1,h2,h3,p{margin:0}
   padding:8px 8px 10px;
 }
 .fab-panel-head span{
-  font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
   color:var(--text-muted);
 }
 .fab-close{
@@ -658,7 +670,7 @@ h1,h2,h3,p{margin:0}
 }
 .wa-row:hover{background:var(--bg-cream)}
 .wa-row svg{flex:none;width:24px;height:24px;fill:#25d366}
-.wa-row strong{display:block;font-size:.9375rem;font-weight:600;color:var(--text-ink);line-height:1.3}
+.wa-row strong{display:block;font-size:.9375rem;font-weight:500;color:var(--text-ink);line-height:1.3}
 .wa-row span{display:block;font-size:.875rem;color:var(--text-muted);line-height:1.4}
 
 /* ============================================================
@@ -735,7 +747,7 @@ html.js .instagram-grid .ig-item:nth-child(6){transition-delay:.3s}
 .modal-overlay.is-open .modal{transform:none}
 .modal-eyebrow{
   display:block;color:var(--accent-fuchsia);
-  font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
   margin-bottom:var(--space-3);
 }
 .modal h2{
@@ -743,7 +755,7 @@ html.js .instagram-grid .ig-item:nth-child(6){transition-delay:.3s}
   line-height:1.15;margin-bottom:var(--space-4);
 }
 .modal p{color:var(--text-muted);font-size:.9375rem;margin-bottom:var(--space-6)}
-.modal p strong{color:var(--accent-fuchsia-deep);font-weight:600}
+.modal p strong{color:var(--accent-fuchsia-deep);font-weight:500}
 .modal-close{
   position:absolute;top:8px;right:8px;
   width:44px;height:44px;border-radius:50%;
@@ -946,8 +958,8 @@ html.js .reveal.is-visible{opacity:1;transform:none}
       </article>
       <article class="benefit reveal">
         <div>
-          <h2>Joyas hechas con amor</h2>
-          <p>Diseños con intención</p>
+          <h2>Joyas únicas, llenas de significado</h2>
+          <p>Diseños para regalar con intención</p>
         </div>
       </article>
     </div>
@@ -966,18 +978,18 @@ html.js .reveal.is-visible{opacity:1;transform:none}
             width="720" height="1080" loading="lazy" decoding="async"
           />
         </figure>
-        <figure class="story-figure">
+        <figure class="story-figure story-figure--wide">
           <img
-            src="assets/story-bolsa-2.webp"
-            alt="Modelo sonriente con joyería SAGA sosteniendo bolsas rosas en la tienda"
-            width="720" height="1080" loading="lazy" decoding="async"
+            src="assets/story-brazaletes.webp"
+            alt="Composición doble de manos con suéter rosa luciendo brazaletes permanentes plateados con iniciales"
+            width="1024" height="682" loading="lazy" decoding="async"
           />
         </figure>
       </div>
 
       <div class="story-content reveal">
         <span class="eyebrow">La esencia SAGA</span>
-        <h2 class="section-title">Lo especial está en los detalles.</h2>
+        <h2 class="section-title">Lo especial está en los detalles</h2>
         <p class="section-copy">
           Creamos piezas que conectan con tu esencia y acompañan cada etapa
           de tu vida. Cada una es elaborada cuidadosamente, con atención a los
@@ -1054,10 +1066,10 @@ html.js .reveal.is-visible{opacity:1;transform:none}
     <div class="container editorial-grid">
       <div class="editorial-content reveal">
         <span class="eyebrow">Tu estilo, tu forma</span>
-        <h2 class="section-title">Diseñadas para combinar. Creadas para permanecer.</h2>
+        <h2 class="section-title">Diseñadas para combinar. Creadas para permanecer</h2>
         <p class="section-copy">
-          Combina varias piezas o lleva una sola: la joyería no tiene reglas,
-          solo infinitas posibilidades.
+          Combina varias piezas o lleva una sola, creemos que la joyería no
+          tiene reglas, solo infinitas posibilidades.
         </p>
         <a class="btn btn--fuchsia" href="#inspiracion">
           Ver inspiración
