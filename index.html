@@ -209,7 +209,7 @@ h1,h2,h3,p{margin:0}
 .nav-pin svg{width:21px;height:21px}
 
 /* Botón WhatsApp en la barra superior (panel con los 2 números) */
-.nav-wa-wrap{position:relative}
+.nav-wa-wrap{display:flex}
 .nav-wa{
   display:inline-flex;align-items:center;justify-content:center;
   width:44px;height:44px;border-radius:50%;color:var(--text-ink);
@@ -224,19 +224,19 @@ h1,h2,h3,p{margin:0}
   stroke-linecap:round;stroke-linejoin:round;
 }
 .nav-wa-panel{
-  position:absolute;top:calc(100% + 10px);right:0;
+  position:absolute;top:calc(100% + 10px);left:50%;right:auto;
+  transform:translateX(-50%);
   width:min(300px,calc(100vw - 40px));
   background:var(--bg-surface);
   border:1px solid var(--border-subtle);border-radius:4px;
   box-shadow:var(--shadow-md);padding:8px;
   display:none;z-index:80;
-  animation:panel-in 200ms ease-out;
+  animation:panel-in-center 200ms ease-out;
 }
 .nav-wa-panel.is-open{display:block}
 /* Móvil/tablet: el panel se ancla al nav completo (izq/der) para no salirse de la pantalla */
 @media (max-width:1023px){
-  .nav-wa-wrap{position:static}
-  .nav-wa-panel{left:0;right:0;width:auto;top:calc(100% + 8px)}
+  .nav-wa-panel{left:0;right:0;width:auto;top:calc(100% + 8px);transform:none;animation-name:panel-in}
 }
 
 .nav-cta{
@@ -615,6 +615,7 @@ h1,h2,h3,p{margin:0}
 }
 .contact-wa-panel{
   position:absolute;top:calc(100% + 10px);left:50%;right:auto;
+  transform:translateX(-50%);
   width:min(300px,calc(100vw - 40px));
   animation:panel-in-center 200ms ease-out;
 }
@@ -1147,13 +1148,13 @@ html.js .reveal.is-visible{opacity:1;transform:none}
           <img src="assets/feed-4.webp" alt="Detalle de oreja con aretes de aro rosa y estrellas doradas" width="1440" height="1800" loading="lazy" decoding="async" />
           <span class="ig-badge" aria-hidden="true">Estilo</span>
         </a>
-        <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 5 (Pareja) de Instagram @saga.ve (se abre en una pestaña nueva)">
+        <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 5 (Cotidiano) de Instagram @saga.ve (se abre en una pestaña nueva)">
           <img src="assets/feed-pareja.webp" alt="Pareja abrazada sobre cama con luces rosas, colección SAGA" width="800" height="1200" loading="lazy" decoding="async" />
-          <span class="ig-badge" aria-hidden="true">PAREJA</span>
-        </a>
-        <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 6 (Cotidiano) de Instagram @saga.ve (se abre en una pestaña nueva)">
-          <img src="assets/feed-collar.webp" alt="Collar dorado de doble capa con eslabones ovalados pavé sobre blusa blanca" width="800" height="1237" loading="lazy" decoding="async" />
           <span class="ig-badge" aria-hidden="true">Cotidiano</span>
+        </a>
+        <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 6 (Pareja) de Instagram @saga.ve (se abre en una pestaña nueva)">
+          <img src="assets/feed-collar.webp" alt="Collar dorado de doble capa con eslabones ovalados pavé sobre blusa blanca" width="800" height="1237" loading="lazy" decoding="async" />
+          <span class="ig-badge" aria-hidden="true">PAREJA</span>
         </a>
       </div>
 
