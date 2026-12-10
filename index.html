@@ -606,7 +606,22 @@ h1,h2,h3,p{margin:0}
 .contact-strip p{
   color:var(--text-muted);font-size:.9375rem;margin-top:var(--space-2);
 }
-.contact-strip .btn{margin-top:var(--space-5)}
+.contact-wa-wrap{position:relative;display:inline-block;margin-top:var(--space-5)}
+.contact-wa{gap:8px}
+.contact-wa svg{
+  width:18px;height:18px;flex:none;
+  fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.contact-wa-panel{
+  position:absolute;top:calc(100% + 10px);left:50%;right:auto;
+  width:min(300px,calc(100vw - 40px));
+  animation:panel-in-center 200ms ease-out;
+}
+@keyframes panel-in-center{
+  from{opacity:0;transform:translateX(-50%) translateY(8px) scale(.98)}
+  to{opacity:1;transform:translateX(-50%)}
+}
 
 /* ============================================================
    FOOTER
@@ -1132,13 +1147,13 @@ html.js .reveal.is-visible{opacity:1;transform:none}
           <img src="assets/feed-4.webp" alt="Detalle de oreja con aretes de aro rosa y estrellas doradas" width="1440" height="1800" loading="lazy" decoding="async" />
           <span class="ig-badge" aria-hidden="true">Estilo</span>
         </a>
-        <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 5 (Cotidiano) de Instagram @saga.ve (se abre en una pestaña nueva)">
+        <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 5 (Pareja) de Instagram @saga.ve (se abre en una pestaña nueva)">
+          <img src="assets/feed-pareja.webp" alt="Pareja abrazada sobre cama con luces rosas, colección SAGA" width="800" height="1200" loading="lazy" decoding="async" />
+          <span class="ig-badge" aria-hidden="true">PAREJA</span>
+        </a>
+        <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 6 (Cotidiano) de Instagram @saga.ve (se abre en una pestaña nueva)">
           <img src="assets/feed-collar.webp" alt="Collar dorado de doble capa con eslabones ovalados pavé sobre blusa blanca" width="800" height="1237" loading="lazy" decoding="async" />
           <span class="ig-badge" aria-hidden="true">Cotidiano</span>
-        </a>
-        <a class="ig-item reveal" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener" aria-label="Publicación 6 (Masculino) de Instagram @saga.ve (se abre en una pestaña nueva)">
-          <img src="assets/feed-masculino.webp" alt="Pareja abrazada sobre cama con luces rosas, colección SAGA FOR MEN" width="800" height="1200" loading="lazy" decoding="async" />
-          <span class="ig-badge" aria-hidden="true">MASCULINO</span>
         </a>
       </div>
 
@@ -1153,8 +1168,32 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   <section class="contact-strip" aria-label="Atención personalizada">
     <div class="container reveal">
       <h2>Atención personalizada</h2>
-      <p>Por WhatsApp, cercana</p>
-      <a class="btn btn--dark contact-wa" href="https://wa.me/584249140219?text=Hola%20SAGA%2C%20escribo%20desde%20su%20p%C3%A1gina" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="contact-wa-wrap">
+        <button class="btn btn--dark contact-wa" id="contactWaBtn" type="button" aria-haspopup="dialog" aria-controls="contactWaPanel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.379.28 2.693.784 3.888c.279.66.418.99.436 1.24c.017.25-.057.524-.204 1.073L2 22l3.799-1.016c.549-.147.823-.22 1.073-.204c.25.018.58.157 1.24.436A10 10 0 0 0 12 22Z"/><path d="m8.588 12.377l.871-1.081c.367-.456.82-.88.857-1.488c.008-.153-.1-.841-.315-2.218C9.916 7.049 9.41 7 8.973 7c-.57 0-.855 0-1.138.13c-.358.163-.725.622-.806 1.007c-.064.305-.016.515.079.935c.402 1.783 1.347 3.544 2.811 5.009c1.465 1.464 3.226 2.409 5.01 2.811c.42.095.629.143.934.079c.385-.08.844-.448 1.008-.806c.129-.283.129-.568.129-1.138c0-.438-.049-.943-.59-1.028c-1.377-.216-2.065-.323-2.218-.315c-.607.036-1.032.49-1.488.857l-1.081.87"/></svg>
+          WhatsApp
+        </button>
+        <div class="nav-wa-panel contact-wa-panel" id="contactWaPanel" role="dialog" aria-label="Números de WhatsApp de SAGA" hidden>
+          <div class="fab-panel-head">
+            <span>Escríbenos por WhatsApp</span>
+            <button class="fab-close" id="contactWaClose" type="button" aria-label="Cerrar opciones de WhatsApp">×</button>
+          </div>
+          <a class="wa-row" href="https://wa.me/584249140219?text=Hola%20SAGA%2C%20escribo%20desde%20su%20p%C3%A1gina" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.379.28 2.693.784 3.888c.279.66.418.99.436 1.24c.017.25-.057.524-.204 1.073L2 22l3.799-1.016c.549-.147.823-.22 1.073-.204c.25.018.58.157 1.24.436A10 10 0 0 0 12 22Z"/><path d="m8.588 12.377l.871-1.081c.367-.456.82-.88.857-1.488c.008-.153-.1-.841-.315-2.218C9.916 7.049 9.41 7 8.973 7c-.57 0-.855 0-1.138.13c-.358.163-.725.622-.806 1.007c-.064.305-.016.515.079.935c.402 1.783 1.347 3.544 2.811 5.009c1.465 1.464 3.226 2.409 5.01 2.811c.42.095.629.143.934.079c.385-.08.844-.448 1.008-.806c.129-.283.129-.568.129-1.138c0-.438-.049-.943-.59-1.028c-1.377-.216-2.065-.323-2.218-.315c-.607.036-1.032.49-1.488.857l-1.081.87"/></svg>
+            <span>
+              <strong>SAGA Servimas</strong>
+              <span>+58 424-9140219</span>
+            </span>
+          </a>
+          <a class="wa-row" href="https://wa.me/584249305441?text=Hola%20SAGA%2C%20escribo%20desde%20su%20p%C3%A1gina" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12c0 1.379.28 2.693.784 3.888c.279.66.418.99.436 1.24c.017.25-.057.524-.204 1.073L2 22l3.799-1.016c.549-.147.823-.22 1.073-.204c.25.018.58.157 1.24.436A10 10 0 0 0 12 22Z"/><path d="m8.588 12.377l.871-1.081c.367-.456.82-.88.857-1.488c.008-.153-.1-.841-.315-2.218C9.916 7.049 9.41 7 8.973 7c-.57 0-.855 0-1.138.13c-.358.163-.725.622-.806 1.007c-.064.305-.016.515.079.935c.402 1.783 1.347 3.544 2.811 5.009c1.465 1.464 3.226 2.409 5.01 2.811c.42.095.629.143.934.079c.385-.08.844-.448 1.008-.806c.129-.283.129-.568.129-1.138c0-.438-.049-.943-.59-1.028c-1.377-.216-2.065-.323-2.218-.315c-.607.036-1.032.49-1.488.857l-1.081.87"/></svg>
+            <span>
+              <strong>SAGA Centro</strong>
+              <span>+58 424-9305441</span>
+            </span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1166,7 +1205,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">SAGA</a>
-        <p>Joyería contemporánea · Joyas hechas con amor</p>
+        <p>Joyas hechas con amor<br />Regalos con sentido</p>
         <a class="ig-inline" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener">@saga.ve</a>
       </div>
 
@@ -1398,6 +1437,46 @@ html.js .reveal.is-visible{opacity:1;transform:none}
     });
     Array.prototype.forEach.call(navWaPanel.querySelectorAll(".wa-row"), function (row) {
       row.addEventListener("click", function () { setNavWa(false); });
+    });
+  }
+
+  /* ---------- Panel WhatsApp en Atención personalizada ---------- */
+  var contactWaBtn = document.getElementById("contactWaBtn");
+  var contactWaPanel = document.getElementById("contactWaPanel");
+  var contactWaClose = document.getElementById("contactWaClose");
+
+  function setContactWa(open) {
+    if (!contactWaPanel || !contactWaBtn) return;
+    contactWaPanel.classList.toggle("is-open", open);
+    contactWaPanel.hidden = !open;
+    contactWaBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      var firstRow = contactWaPanel.querySelector(".wa-row");
+      if (firstRow) firstRow.focus();
+    }
+  }
+
+  if (contactWaBtn && contactWaPanel) {
+    contactWaBtn.addEventListener("click", function () {
+      setContactWa(!contactWaPanel.classList.contains("is-open"));
+    });
+    contactWaClose.addEventListener("click", function () {
+      setContactWa(false);
+      contactWaBtn.focus();
+    });
+    document.addEventListener("click", function (e) {
+      if (contactWaPanel.classList.contains("is-open") && !e.target.closest(".contact-wa-wrap")) {
+        setContactWa(false);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && contactWaPanel.classList.contains("is-open")) {
+        setContactWa(false);
+        contactWaBtn.focus();
+      }
+    });
+    Array.prototype.forEach.call(contactWaPanel.querySelectorAll(".wa-row"), function (row) {
+      row.addEventListener("click", function () { setContactWa(false); });
     });
   }
 
