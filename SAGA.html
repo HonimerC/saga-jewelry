@@ -700,7 +700,23 @@ h1,h2,h3,p{margin:0}
    ============================================================ */
 .footer{background:var(--bg-surface);border-top:1px solid var(--border-subtle);padding:clamp(28px,5vw,64px) 0 20px}
 .footer-grid{display:grid;gap:var(--space-5)}
-.footer-brand .logo{display:inline-block;font-size:1.75rem;margin-bottom:var(--space-3)}
+.footer-brand{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+}
+.footer-brand .logo{
+  display:block;
+  margin-bottom:var(--space-3);
+  margin-left:0;
+  padding-left:0;
+}
+.footer-brand .logo img{
+  display:block;
+  margin-left:0;
+  padding-left:0;
+}
 .footer-brand p{color:var(--text-muted);font-size:.9375rem;max-width:300px}
 .footer-brand .ig-inline{
   display:inline-block;margin-top:var(--space-2);min-height:38px;line-height:38px;
