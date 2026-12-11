@@ -260,6 +260,18 @@ h1,h2,h3,p{margin:0}
   font-family:var(--serif);font-size:1.625rem;letter-spacing:.14em;line-height:1;
   color:var(--text-ink);white-space:nowrap;padding:6px 0;
 }
+
+/* Logo SVG vectorial */
+.saga-logo-header{
+  height:24px;
+  width:auto;
+  display:block;
+}
+.saga-logo-footer{
+  height:26px;
+  width:auto;
+  display:block;
+}
 .nav-actions{display:flex;align-items:center;gap:var(--space-3)}
 
 /* Botón pin de ubicación (abre el mapa de las tiendas) */
@@ -917,7 +929,9 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 <!-- ================= NAVEGACIÓN ================= -->
 <header class="navbar">
   <div class="container nav-inner">
-    <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">SAGA</a>
+    <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">
+      <img src="assets/logo-saga.svg" alt="SAGA" class="saga-logo-header" />
+    </a>
 
     <nav aria-label="Navegación principal">
       <ul class="nav-links" id="navLinks">
@@ -1276,7 +1290,9 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">SAGA</a>
+        <a class="logo" href="#inicio" aria-label="SAGA, ir al inicio">
+          <img src="assets/logo-saga.svg" alt="SAGA" class="saga-logo-footer" />
+        </a>
         <p>Joyas hechas con amor<br />Regalos con sentido</p>
         <a class="ig-inline" href="https://www.instagram.com/saga.ve/" target="_blank" rel="noopener">@saga.ve</a>
       </div>
