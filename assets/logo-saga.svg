@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 32" width="96" height="32">
-  <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 32" width="72" height="32" preserveAspectRatio="xMinYMid meet">
+  <text x="0" y="50%" dominant-baseline="central" text-anchor="start" 
         font-family="Cormorant Garamond, Georgia, serif" 
         font-weight="400" 
         font-size="28" 
