@@ -1044,7 +1044,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
           <span class="eyebrow">Selección SAGA</span>
           <h2 class="section-title">Favoritos de la colección</h2>
         </div>
-        <a class="btn btn--outline" id="catalogBtn" href="#coleccion">Ver catálogo completo</a>
+        <a class="btn btn--outline" id="catalogBtn" href="https://honimerc.github.io/saga-jewelry/catalogo-propuesta.html">Ver catálogo completo</a>
       </div>
 
       <div class="product-grid">
@@ -1376,10 +1376,6 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   }
 
   if (catalogBtn && catalogModal) {
-    catalogBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      setCatalogModal(true);
-    });
     catalogClose.addEventListener("click", function () { setCatalogModal(false); });
     catalogOk.addEventListener("click", function () { setCatalogModal(false); });
     catalogModal.addEventListener("click", function (e) {
